@@ -49,7 +49,7 @@
 
       <div class="nav-actions">
         <a href="{{ url_for('admin_dashboard') if admin_logged_in else url_for('admin_login') }}" class="btn btn-outline btn-sm hide-mobile">
-          {{ 'Mi Panel' if admin_logged_in else 'Acceso Manuela' }}
+          {{ 'Panel Admin' if admin_logged_in else 'Acceso Admin' }}
         </a>
         <a href="{{ url_for('cursos') }}" class="btn btn-primary btn-sm hide-mobile">Ver cursos</a>
         <button class="mobile-toggle" data-mobile-toggle aria-label="Abrir menú">?</button>
