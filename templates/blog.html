@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Blog y Apartados · {{ site.brand_name }} Linares{% endblock %}
+{% block description %}Artículos, rituales de bienestar natural, energía y agenda de talleres presenciales de Altubiah en Linares.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-soft);">Cuaderno de Altubiah</span>
+    <h1>Blog, rituales y apartados</h1>
+    <p>Reflexiones, hábitos sencillos, novedades de los talleres en Linares y contenido que Manuela va ampliando cada semana.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="chips">
+      <a href="{{ url_for('blog') }}" class="chip {% if not active_category %}active{% endif %}">Todos</a>
+      {% for cat in categories %}
+        <a href="{{ url_for('blog', apartado=cat.slug) }}" class="chip {% if active_category and active_category.slug == cat.slug %}active{% endif %}">
+          {{ cat.name }} ({{ cat.post_count }})
+        </a>
+      {% endfor %}
+    </div>
+
+    {% if posts %}
+      <div class="grid-3">
+        {% for p in posts %}
+        <article class="card">
+          <div class="card-media">
+            <img src="{{ p.cover_image or url_for('static', filename='images/massage-wellness.png') }}" alt="{{ p.title }}">
+          </div>
+          <div class="card-body">
+            <span class="pill">{{ p.category_name or 'Bienestar' }}</span>
+            <h2 class="card-title">{{ p.title }}</h2>
+            <p class="card-text">{{ p.excerpt }}</p>
+            <div class="card-footer">
+              <span style="font-size:0.8rem;color:var(--text-muted);">{{ p.reading_minutes }} min · {{ p.created_at[:10] }}</span>
+              <a href="{{ url_for('blog_post', slug=p.slug) }}" class="btn btn-primary btn-sm">Leer artículo</a>
+            </div>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="panel" style="text-align:center;padding:3rem;">
+        <h3 style="font-size:1.7rem;color:var(--bg-sage-deep);">Aún no hay entradas en este apartado</h3>
+        <p style="color:var(--text-muted);margin-top:0.5rem;">Pronto publicaremos nuevos artículos y encuentros.</p>
+        <a href="{{ url_for('blog') }}" class="btn btn-outline">Ver todos los apartados</a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

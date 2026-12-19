@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar al panel · {{ site.brand_name }}</title>
+  <link rel="icon" type="image/png" href="{{ site.brand_logo or url_for('static', filename='images/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ site.brand_logo or url_for('static', filename='images/apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body style="min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg-sage-deep);padding:1.5rem;">
+  <div class="panel" style="width:min(440px,100%);padding:2.2rem;">
+    <div style="text-align:center;margin-bottom:1.6rem;">
+      {% if site.brand_logo %}
+        <img src="{{ site.brand_logo }}" alt="Logo {{ site.brand_name }}" class="brand-logo-img" style="width:68px;height:68px;margin:0 auto 0.7rem;display:block;">
+      {% else %}
+        <span class="brand-mark" style="width:46px;height:46px;font-size:1.3rem;margin-bottom:0.7rem;">&#10022;</span>
+      {% endif %}
+      <h1 style="font-size:2.1rem;color:var(--bg-sage-deep);">Panel de {{ site.brand_name }}</h1>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.3rem;">Zona privada para editar tu web, tu blog y tus cursos online.</p>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    <form method="post">
+      <div class="form-group">
+        <label class="form-label" for="password">Contraseña</label>
+        <input class="input" id="password" name="password" type="password" required placeholder="Escribe tu contraseña">
+      </div>
+      <button type="submit" class="btn btn-gold" style="width:100%;">Entrar a mi panel</button>
+    </form>
+
+    <div class="alert alert-info" style="margin-top:1.2rem;margin-bottom:0;font-size:0.8rem;">
+      Contraseña inicial de prueba: <code>altubiah2026</code> (puedes cambiarla en <strong>Pagos y acceso</strong>).
+    </div>
+
+    <div style="text-align:center;margin-top:1.2rem;">
+      <a href="{{ url_for('index') }}" style="font-size:0.86rem;color:var(--text-muted);">? Volver a la web pública</a>
+    </div>
+  </div>
+</body>
+</html>

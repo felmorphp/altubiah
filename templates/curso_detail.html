@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% block title %}{{ course.title }} · Cursos {{ site.brand_name }}{% endblock %}
+{% block description %}{{ course.subtitle }}{% endblock %}
+
+{% block content %}
+<section class="page-hero" style="text-align:left;">
+  <div class="container">
+    <a href="{{ url_for('cursos') }}" style="font-size:0.86rem;color:var(--gold-soft);display:inline-block;margin-bottom:0.9rem;">? Todos los cursos</a>
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.8rem;">
+      <span class="pill" style="background:rgba(255,255,255,0.14);color:#f8f4ec;">{{ course.level }}</span>
+      {% if course.apenb_badge %}<span class="pill pill-gold">Acreditado APENB (privado)</span>{% endif %}
+    </div>
+    <h1 style="max-width:820px;">{{ course.title }}</h1>
+    <p style="margin:0.8rem 0 0;max-width:720px;">{{ course.subtitle }}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:flex-start;">
+    <div>
+      <div style="border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow-soft);margin-bottom:2rem;">
+        <img src="{{ course.cover_image or url_for('static', filename='images/course-online.png') }}" alt="{{ course.title }}" style="width:100%;aspect-ratio:16/10;object-fit:cover;">
+      </div>
+
+      <h2 class="section-title" style="font-size:2rem;margin-bottom:0.8rem;">Sobre esta formación</h2>
+      <p style="color:var(--text-muted);font-size:1.02rem;">{{ course.description }}</p>
+
+      {% if syllabus_lines %}
+      <h3 style="font-size:1.65rem;color:var(--bg-sage-deep);margin:2rem 0 0.8rem;">Programa del curso</h3>
+      <div class="panel">
+        <ul style="padding-left:1.25rem;margin:0;color:var(--text-dark);">
+          {% for line in syllabus_lines %}
+            <li style="margin-bottom:0.55rem;">{{ line }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+
+      <div class="panel" style="margin-top:1.5rem;background:var(--bg-cream);">
+        <h3 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.5rem;">Qué incluye tu inscripción</h3>
+        <ul style="padding-left:1.25rem;margin:0;color:var(--text-muted);font-size:0.94rem;">
+          <li>Acceso a la sesión en directo por <strong>Zoom</strong> (enlace + PIN privado en Mi Aula).</li>
+          <li><strong>{{ video_count }}</strong> grabación/es en vídeo subidas tras la reunión (y todas las que Manuela añada después).</li>
+          <li><strong>{{ doc_count }}</strong> documento/s de apoyo descargables.</li>
+          <li><strong>Diploma final personalizado en PDF</strong> generado para cada alumno al finalizar el curso (con código único y firma de {{ site.founder_name }}).</li>
+          <li>Marco formativo privado respaldado por escuela colaboradora y <strong>APENB</strong> (<a href="{{ url_for('cursos') }}#apenb" style="text-decoration:underline;">¿quiénes son?</a>).</li>
+          <li>Duración: <strong>{{ course.duration_label }}</strong> &middot; Fecha: <strong>{{ course.live_date }}</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="legal-box ok" style="margin-top:1.4rem;">
+        <strong>Transparencia formativa:</strong> Curso privado de carácter no sanitario orientado al bienestar y a los hábitos saludables. No habilita para el ejercicio de profesiones sanitarias regladas.
+      </div>
+    </div>
+
+    <aside class="panel" style="position:sticky;top:96px;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:1.1rem;border-bottom:1px solid var(--border-soft);padding-bottom:0.9rem;">
+        <span style="font-size:0.88rem;color:var(--text-muted);">Inscripción completa</span>
+        <span class="price" style="font-size:2.1rem;">{{ '%.0f'|format(course.price_eur) }} &euro;</span>
+      </div>
+
+      <form action="{{ url_for('inscribirse', slug=course.slug) }}" method="post">
+        <div class="form-group">
+          <label class="form-label" for="student_name">Nombre y apellidos *</label>
+          <input class="input" id="student_name" name="student_name" required placeholder="Ej. Laura García">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="student_email">Correo electrónico *</label>
+          <input class="input" id="student_email" name="student_email" type="email" required placeholder="tu@correo.com">
+          <div class="form-hint">Lo usarás para entrar en «Mi Aula» y ver tu Zoom y grabaciones.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="student_phone">Teléfono (para confirmar Bizum / WhatsApp)</label>
+          <input class="input" id="student_phone" name="student_phone" placeholder="600 000 000">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Elige cómo pagar</label>
+
+          {% if site.bizum_enabled == '1' %}
+          <label class="pay-option">
+            <input type="radio" name="payment_method" value="bizum" checked>
+            <div>
+              <strong>Bizum</strong>
+              <div class="form-hint">
+                {% if site.bizum_phone %}
+                  Teléfono: <strong>{{ site.bizum_phone }}</strong>
+                {% else %}
+                  Pendiente de completar el número en el panel de Manuela.
+                {% endif %}
+              </div>
+            </div>
+          </label>
+          {% endif %}
+
+          {% if site.transfer_enabled == '1' %}
+          <label class="pay-option">
+            <input type="radio" name="payment_method" value="transferencia" {% if site.bizum_enabled != '1' %}checked{% endif %}>
+            <div>
+              <strong>Transferencia bancaria ({{ site.bank_name }})</strong>
+              <div class="form-hint">
+                {% if site.bank_iban %}
+                  IBAN: <strong>{{ site.bank_iban }}</strong>
+                {% else %}
+                  IBAN de Caja Rural pendiente de rellenar desde el panel.
+                {% endif %}
+              </div>
+            </div>
+          </label>
+          {% endif %}
+
+          <label class="pay-option">
+            <input type="radio" name="payment_method" value="redsys">
+            <div>
+              <strong>Tarjeta online · TPV Virtual Caja Rural (Redsys)</strong>
+              <div class="form-hint">
+                {% if site.redsys_enabled == '1' and site.redsys_fuc %}
+                  Pasarela activa ({{ site.redsys_mode }}).
+                {% else %}
+                  Preparado para activarse en cuanto Caja Rural facilite las claves.
+                {% endif %}
+              </div>
+            </div>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="notes">Comentario opcional</label>
+          <textarea class="textarea" id="notes" name="notes" style="min-height:70px;" placeholder="¿Alguna duda antes de empezar?"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-gold" style="width:100%;">Reservar mi plaza</button>
+      </form>
+
+      <p style="font-size:0.78rem;color:var(--text-muted);text-align:center;margin:0.9rem 0 0;">
+        Al inscribirte podrás consultar el estado de tu pago y tu enlace/PIN de Zoom en <strong>Mi Aula</strong>.
+      </p>
+    </aside>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,77 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}{{ 'Editar entrada' if post else 'Nueva entrada' }} · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <a href="{{ url_for('admin_blog') }}" style="font-size:0.85rem;color:var(--text-muted);">← Volver al blog</a>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);margin-top:0.2rem;">{{ 'Editar artículo' if post else 'Escribir nuevo artículo' }}</h1>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data" id="blog-form">
+  <div class="panel">
+    <div class="form-group">
+      <label class="form-label" for="title">Título del artículo *</label>
+      <input class="input" id="title" name="title" data-legal-watch required value="{{ post.title if post else '' }}" placeholder="Ej. Tres rituales sencillos para preparar la llegada del otoño">
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label" for="category_id">Apartado</label>
+        <select class="select" id="category_id" name="category_id">
+          <option value="">Sin apartado</option>
+          {% for c in categories %}
+            <option value="{{ c.id }}" {% if post and post.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="status">Estado</label>
+        <select class="select" id="status" name="status">
+          <option value="published" {% if not post or post.status == 'published' %}selected{% endif %}>Publicado (visible en la web)</option>
+          <option value="draft" {% if post and post.status == 'draft' %}selected{% endif %}>Borrador (solo tú lo ves)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label" for="excerpt">Resumen corto (aparece en la tarjeta y en Google)</label>
+      <textarea class="textarea" id="excerpt" name="excerpt" data-legal-watch style="min-height:76px;" placeholder="Una o dos frases contando de qué trata este artículo.">{{ post.excerpt if post else '' }}</textarea>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Contenido del artículo</label>
+      <div class="editor-toolbar">
+        <button type="button" data-cmd="formatBlock" data-val="h2">Título</button>
+        <button type="button" data-cmd="formatBlock" data-val="h3">Subtítulo</button>
+        <button type="button" data-cmd="bold"><strong>N</strong></button>
+        <button type="button" data-cmd="italic"><em>K</em></button>
+        <button type="button" data-cmd="insertUnorderedList">• Lista</button>
+        <button type="button" data-cmd="formatBlock" data-val="blockquote">« Cita</button>
+        <button type="button" data-cmd="createLink">🔗 Enlace</button>
+      </div>
+      <div id="blog-editor" class="editor-area" contenteditable="true">{{ (post.content if post else '<p>Empieza a escribir aquí tu artículo…</p>') | safe }}</div>
+      <input type="hidden" name="content" id="blog-content-input">
+    </div>
+
+    <div id="legal-check-box" class="legal-box ok"></div>
+    <script type="application/json" id="legal-rules-data">{{ rules_json | safe }}</script>
+
+    <div class="form-row" style="margin-top:1.3rem;">
+      <div class="form-group">
+        <label class="form-label" for="cover_image_file">Subir imagen de portada (opcional)</label>
+        <input class="input" type="file" id="cover_image_file" name="cover_image_file" accept="image/*">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cover_image">O ruta de imagen actual</label>
+        <input class="input" id="cover_image" name="cover_image" value="{{ post.cover_image if post else '/static/images/massage-wellness.png' }}">
+      </div>
+    </div>
+
+    <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-top:1rem;">
+      <button type="submit" class="btn btn-gold">Guardar artículo</button>
+      <a href="{{ url_for('admin_blog') }}" class="btn btn-outline">Cancelar</a>
+    </div>
+  </div>
+</form>
+{% endblock %}

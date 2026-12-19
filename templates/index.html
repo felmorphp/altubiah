@@ -1,0 +1,226 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <img src="{{ site.hero_image }}" alt="Espacio de bienestar Altubiah en Linares" class="hero-bg">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <span class="eyebrow">{{ site.hero_badge }}</span>
+    <h1>{{ site.hero_title }}</h1>
+    <p class="hero-lead">{{ site.hero_subtitle }}</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('cursos') }}" class="btn btn-gold">Explorar cursos online</a>
+      <a href="#contacto" class="btn btn-light">Reservar en Linares</a>
+    </div>
+    <div class="hero-meta">
+      <div><strong>+10 años</strong>Trayectoria en Linares</div>
+      <div><strong>En directo</strong>Cursos vía Zoom + grabaciones</div>
+      <div><strong>APENB</strong>Marco privado de naturopatía</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="nosotros">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">{{ site.brand_name }} · {{ site.founder_name }}</span>
+      <h2 class="section-title">{{ site.about_title }}</h2>
+      <p style="margin-top:1.1rem;color:var(--text-muted);font-size:1.02rem;">
+        {{ site.about_text }}
+      </p>
+      <div class="quote-box">
+        «El bienestar comienza cuando nos concedemos un espacio de silencio, respiración y presencia.»
+      </div>
+      <div style="margin-top:1.5rem;display:flex;flex-wrap:wrap;gap:0.8rem;">
+        <a href="{{ url_for('blog') }}" class="btn btn-outline">Leer el blog</a>
+        {% if site.instagram_url %}
+          <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" class="btn btn-primary">Ver Instagram</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="split-image">
+      <img src="{{ url_for('static', filename='images/workshop-circle.png') }}" alt="Talleres y círculos de bienestar en Altubiah Linares">
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream" id="servicios">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Experiencias y formación</span>
+        <h2 class="section-title">Qué hacemos en Altubiah</h2>
+        <p class="section-sub">Sesiones individuales en Linares, talleres grupales presenciales y formación online pensada para tu día a día.</p>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      {% for s in services %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ s.image }}" alt="{{ s.title }}">
+        </div>
+        <div class="card-body">
+          <span class="pill pill-gold" style="align-self:flex-start;">{{ s.tag }}</span>
+          <h3 class="card-title">{{ s.title }}</h3>
+          <p class="card-text">{{ s.description }}</p>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="apenb-banner">
+      <div class="apenb-seal">
+        <strong>APENB</strong>
+        <span>Bienestar<br>Privado</span>
+      </div>
+      <div>
+        <span class="eyebrow" style="color:var(--gold-soft);">Rigor y transparencia</span>
+        <h2 class="section-title" style="font-size:clamp(1.7rem,3vw,2.4rem);">{{ site.apenb_title }}</h2>
+        <p class="section-sub" style="max-width:none;margin-top:0.8rem;">{{ site.apenb_text }}</p>
+        <div style="margin-top:1.1rem;">
+          <a href="{{ url_for('legal') }}#naturopatia" class="btn btn-light btn-sm">Leer aviso legal y transparencia</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="cursos-destacados">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Aula virtual</span>
+        <h2 class="section-title">Cursos online en directo por Zoom</h2>
+        <p class="section-sub">Al inscribirte y confirmar el pago, accedes a tu enlace de Zoom con PIN y después podrás consultar los vídeos grabados y los PDFs descargables en tu aula.</p>
+      </div>
+      <a href="{{ url_for('cursos') }}" class="btn btn-outline">Ver todos los cursos</a>
+    </div>
+
+    <div class="grid-3">
+      {% for c in courses %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ c.cover_image or url_for('static', filename='images/course-online.png') }}" alt="{{ c.title }}">
+        </div>
+        <div class="card-body">
+          <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+            <span class="pill">{{ c.level }}</span>
+            {% if c.apenb_badge %}<span class="pill pill-gold">Acreditado APENB</span>{% endif %}
+          </div>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.subtitle }}</p>
+          <div class="card-footer">
+            <span class="price">{{ '%.0f'|format(c.price_eur) }} ?</span>
+            <a href="{{ url_for('curso_detail', slug=c.slug) }}" class="btn btn-primary btn-sm">Ver curso</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Revista y cuaderno</span>
+        <h2 class="section-title">Últimos artículos y actividades</h2>
+        <p class="section-sub">Reflexiones, rituales de estación, consejos de bienestar natural y agenda de encuentros en Linares.</p>
+      </div>
+      <a href="{{ url_for('blog') }}" class="btn btn-outline">Ir al blog</a>
+    </div>
+
+    <div class="grid-3">
+      {% for p in posts %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ p.cover_image or url_for('static', filename='images/massage-wellness.png') }}" alt="{{ p.title }}">
+        </div>
+        <div class="card-body">
+          <span class="pill">{{ p.category_name or 'Bienestar' }}</span>
+          <h3 class="card-title">{{ p.title }}</h3>
+          <p class="card-text">{{ p.excerpt }}</p>
+          <div class="card-footer">
+            <span style="font-size:0.8rem;color:var(--text-muted);">{{ p.reading_minutes }} min lectura</span>
+            <a href="{{ url_for('blog_post', slug=p.slug) }}" class="btn btn-outline btn-sm">Leer</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="galeria">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Atmósfera y rituales</span>
+        <h2 class="section-title">Un vistazo al universo Altubiah</h2>
+        <p class="section-sub">Aromas naturales, manos en calma, luz cálida e infusiones en cada encuentro en Linares. Todas estas fotos se pueden sustituir por tus fotos reales de Instagram desde el panel.</p>
+      </div>
+    </div>
+
+    <div class="gallery-grid">
+      <div class="gallery-item wide">
+        <img src="{{ url_for('static', filename='images/sanctuary-gallery.png') }}" alt="Sala de bienestar y talleres de Altubiah en Linares">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-masaje-real.png') }}" alt="Manuela López Parra realizando un masaje en Altubiah Linares">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-estudio-altubiah.png') }}" alt="Manuela en el estudio de Altubiah con el mandala original">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-yoga-cabo.png') }}" alt="Movimiento consciente al aire libre">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/aromatherapy-ritual.png') }}" alt="Aromaterapia, aceites esenciales e incienso">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contacto">
+  <div class="container split">
+    <div>
+      <span class="eyebrow">Contacto en Linares</span>
+      <h2 class="section-title">Reserva tu sesión o pregunta por el próximo taller</h2>
+      <p style="margin-top:0.9rem;color:var(--text-muted);">
+        Escríbenos para sesiones presenciales en Linares, talleres en grupo reducido o cualquier duda sobre los cursos online por Zoom.
+      </p>
+      <div class="panel" style="margin-top:1.4rem;">
+        <p><strong>Responsable:</strong> {{ site.founder_name }}</p>
+        <p><strong>Ubicación:</strong> {{ site.address }}</p>
+        {% if site.phone %}<p><strong>Teléfono:</strong> {{ site.phone }}</p>{% endif %}
+        <p><strong>Correo:</strong> <a href="mailto:{{ site.email }}" style="text-decoration:underline;">{{ site.email }}</a></p>
+        <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.2rem;">
+          {% if whatsapp_url %}
+            <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-primary">Escribir por WhatsApp</a>
+          {% endif %}
+          <a href="{{ url_for('cursos') }}" class="btn btn-gold">Inscribirme a un curso</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3 style="font-size:1.7rem;margin-bottom:0.5rem;color:var(--bg-sage-deep);">¿Cómo funcionan los pagos?</h3>
+      <p style="color:var(--text-muted);font-size:0.94rem;">
+        Puedes reservar tus cursos online cómodamente mediante <strong>Bizum</strong> o <strong>transferencia bancaria ({{ site.bank_name }})</strong>. También dejamos preparada la integración con <strong>TPV Virtual Caja Rural (Redsys)</strong> para pago con tarjeta.
+      </p>
+      <ul style="padding-left:1.2rem;color:var(--text-muted);font-size:0.92rem;margin-bottom:1.2rem;">
+        <li>Te inscribes en la ficha del curso.</li>
+        <li>Realizas el pago con los datos que aparecen en pantalla.</li>
+        <li>En cuanto se confirma, entras a <strong>Mi Aula</strong> y tienes tu enlace + PIN de Zoom.</li>
+        <li>Tras la clase, encontrarás ahí el vídeo grabado y los PDFs.</li>
+      </ul>
+      <a href="{{ url_for('mi_aula') }}" class="btn btn-outline">Ya estoy inscrito &rarr; Ir a Mi Aula</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

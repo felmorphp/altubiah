@@ -1,0 +1,82 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Resumen · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.3rem;color:var(--bg-sage-deep);">Hola, {{ site.founder_name.split()[0] }}</h1>
+    <p style="color:var(--text-muted);margin:0;">Desde aquí puedes escribir en tu blog, editar tu portada, añadir cursos con Zoom y subir tus vídeos y PDFs.</p>
+  </div>
+  <a href="{{ url_for('admin_blog_edit') }}" class="btn btn-gold">+ Escribir entrada</a>
+</div>
+
+{% if not payments_ready %}
+<div class="alert alert-info">
+  <strong>Recordatorio de pagos:</strong> Todavía no has rellenado tu teléfono de Bizum ni tu número de cuenta (IBAN) de Caja Rural.
+  <a href="{{ url_for('admin_pagos') }}" style="text-decoration:underline;font-weight:600;margin-left:0.3rem;">Rellenarlos ahora →</a>
+</div>
+{% endif %}
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <span>Artículos en el blog</span>
+    <strong>{{ total_posts }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Cursos online</span>
+    <strong>{{ total_courses }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Pagos pendientes</span>
+    <strong>{{ pending_count }}</strong>
+  </div>
+  <div class="kpi-card">
+    <span>Ingresos confirmados</span>
+    <strong>{{ '%.0f'|format(total_revenue) }} €</strong>
+  </div>
+</div>
+
+<div class="grid-2" style="margin-bottom:1.8rem;">
+  <div class="panel">
+    <h2 style="font-size:1.55rem;color:var(--bg-sage-deep);margin-bottom:0.8rem;">Atajos rápidos</h2>
+    <div style="display:grid;gap:0.65rem;">
+      <a href="{{ url_for('admin_blog_edit') }}" class="btn btn-primary" style="justify-content:flex-start;">✍️ Escribir un nuevo artículo en el blog</a>
+      <a href="{{ url_for('admin_curso_edit') }}" class="btn btn-outline" style="justify-content:flex-start;">🎓 Crear un curso nuevo con enlace de Zoom</a>
+      <a href="{{ url_for('admin_cursos') }}" class="btn btn-outline" style="justify-content:flex-start;">🎬 Subir vídeo grabado o PDF tras una reunión</a>
+      <a href="{{ url_for('admin_pagos') }}" class="btn btn-outline" style="justify-content:flex-start;">💳 Configurar Bizum, IBAN o TPV Caja Rural</a>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:1.55rem;color:var(--bg-sage-deep);margin-bottom:0.8rem;">Últimos inscritos</h2>
+    {% if recent_enrollments %}
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr><th>Alumno</th><th>Curso</th><th>Estado</th></tr>
+          </thead>
+          <tbody>
+            {% for e in recent_enrollments %}
+            <tr>
+              <td>{{ e.student_name }}</td>
+              <td>{{ e.course_title[:26] }}{% if e.course_title|length > 26 %}…{% endif %}</td>
+              <td>
+                {% if e.payment_status == 'confirmed' %}
+                  <span class="pill pill-ok">Confirmado</span>
+                {% else %}
+                  <span class="pill pill-warn">Pendiente</span>
+                {% endif %}
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:0.9rem;">
+        <a href="{{ url_for('admin_alumnos') }}" style="font-size:0.88rem;font-weight:600;color:var(--bg-sage-deep);">Ver todos los alumnos →</a>
+      </div>
+    {% else %}
+      <p style="color:var(--text-muted);font-size:0.92rem;">Aún no hay inscripciones nuevas.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

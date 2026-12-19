@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Panel · {{ site.brand_name }}{% endblock %}</title>
+  <link rel="icon" type="image/png" href="{{ site.brand_logo or url_for('static', filename='images/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ site.brand_logo or url_for('static', filename='images/apple-touch-icon.png') }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">
+        <a href="{{ url_for('admin_dashboard') }}" class="brand" style="color:#f8f4ec;">
+          {% if site.brand_logo %}
+            <img src="{{ site.brand_logo }}" alt="Logo {{ site.brand_name }}" class="brand-logo-img">
+          {% else %}
+            <span class="brand-mark">&#10022;</span>
+          {% endif %}
+          <span>
+            {{ site.brand_name }}
+            <small style="color:var(--gold-soft);">Panel de Manuela</small>
+          </span>
+        </a>
+      </div>
+
+      <nav class="admin-nav">
+        <a href="{{ url_for('admin_dashboard') }}" class="{% if request.endpoint == 'admin_dashboard' %}active{% endif %}">Inicio</a>
+        <a href="{{ url_for('admin_landing') }}" class="{% if request.endpoint == 'admin_landing' %}active{% endif %}">Mi portada</a>
+        <a href="{{ url_for('admin_blog') }}" class="{% if request.endpoint in ['admin_blog', 'admin_blog_edit'] %}active{% endif %}">Blog y apartados</a>
+        <a href="{{ url_for('admin_cursos') }}" class="{% if request.endpoint in ['admin_cursos', 'admin_curso_edit'] %}active{% endif %}">Cursos y Zoom</a>
+        <a href="{{ url_for('admin_alumnos') }}" class="{% if request.endpoint == 'admin_alumnos' %}active{% endif %}">Alumnos e inscritos</a>
+        <a href="{{ url_for('admin_pagos') }}" class="{% if request.endpoint == 'admin_pagos' %}active{% endif %}">Pagos y Caja Rural</a>
+      </nav>
+
+      <div style="margin-top:auto;padding-top:1.5rem;border-top:1px solid rgba(248,244,236,0.14);display:grid;gap:0.5rem;">
+        <a href="{{ url_for('index') }}" target="_blank" class="btn btn-light btn-sm">Ver mi web &nearr;</a>
+        <a href="{{ url_for('admin_logout') }}" class="btn btn-light btn-sm" style="opacity:0.8;">Cerrar sesión</a>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+    </main>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

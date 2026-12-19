@@ -1,0 +1,76 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Alumnos e inscritos · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);">Alumnos e inscritos</h1>
+    <p style="color:var(--text-muted);margin:0;">Cuando recibas un Bizum o transferencia, pulsa «Confirmar pago» y la persona verá al instante su enlace de Zoom y su PIN en Mi Aula.</p>
+  </div>
+</div>
+
+<div class="chips">
+  <a href="{{ url_for('admin_alumnos') }}" class="chip {% if not status_filter %}active{% endif %}">Todos</a>
+  <a href="{{ url_for('admin_alumnos', estado='pending') }}" class="chip {% if status_filter == 'pending' %}active{% endif %}">Pendientes de pago</a>
+  <a href="{{ url_for('admin_alumnos', estado='confirmed') }}" class="chip {% if status_filter == 'confirmed' %}active{% endif %}">Confirmados</a>
+</div>
+
+<div class="panel">
+  {% if enrollments %}
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Alumno</th>
+            <th>Curso</th>
+            <th>Pago</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for e in enrollments %}
+          <tr>
+            <td>
+              <strong>{{ e.student_name }}</strong>
+              <div style="font-size:0.8rem;color:var(--text-muted);">{{ e.student_email }}{% if e.student_phone %} · {{ e.student_phone }}{% endif %}</div>
+            </td>
+            <td>{{ e.course_title }}</td>
+            <td>{{ e.payment_method | upper }} · <strong>{{ '%.0f'|format(e.amount_eur) }} &euro;</strong></td>
+            <td>
+              {% if e.payment_status == 'confirmed' %}
+                <span class="pill pill-ok">&#10003; Confirmado</span>
+              {% else %}
+                <span class="pill pill-warn">Pendiente</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if e.payment_status == 'pending' %}
+                <form method="post" action="{{ url_for('admin_alumno_confirmar', enrollment_id=e.id) }}">
+                  <button type="submit" class="btn btn-gold btn-sm">Confirmar pago y dar acceso</button>
+                </form>
+              {% else %}
+                <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+                  <button type="button" class="btn btn-outline btn-sm"
+                    data-copy="Hola {{ e.student_name }}, tu plaza en {{ e.course_title }} está confirmada. Entra en Mi Aula con {{ e.student_email }}. Enlace Zoom: {{ e.zoom_url }} | PIN: {{ e.zoom_pin }}">
+                    Copiar mensaje Zoom
+                  </button>
+                  {% if not e.completed_at %}
+                    <form method="post" action="{{ url_for('admin_alumno_emitir_diploma', enrollment_id=e.id) }}">
+                      <button type="submit" class="btn btn-primary btn-sm">Emitir diploma</button>
+                    </form>
+                  {% else %}
+                    <a href="{{ url_for('descargar_diploma', enrollment_id=e.id) }}" class="btn btn-gold btn-sm">Descargar PDF</a>
+                  {% endif %}
+                </div>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color:var(--text-muted);text-align:center;padding:2rem;">No hay inscripciones en esta vista.</p>
+  {% endif %}
+</div>
+{% endblock %}

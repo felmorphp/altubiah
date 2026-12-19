@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Aviso Legal y Transparencia · {{ site.brand_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-soft);">Transparencia</span>
+    <h1>Aviso legal, privacidad y enfoque no sanitario</h1>
+    <p>Información clara sobre el carácter privado y formativo de los servicios de Altubiah en Linares.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow prose">
+    <h2>1. Datos identificativos</h2>
+    <p>En cumplimiento de la Ley 34/2002 (LSSI-CE), se informa que este sitio web pertenece a <strong>{{ site.brand_name }}</strong>, proyecto dirigido por <strong>{{ site.founder_name }}</strong>, con actividad en <strong>{{ site.city }}</strong>. Correo de contacto: <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+
+    <h2 id="naturopatia">2. Naturaleza no sanitaria y acreditación APENB</h2>
+    <p>De conformidad con la <strong>Ley 14/1986, General de Sanidad</strong> y el <strong>Real Decreto 1907/1996</strong> sobre publicidad de actividades con pretendida finalidad sanitaria, se deja constancia expresa de que:</p>
+    <ul>
+      <li>Los masajes de bienestar, talleres, acompañamientos y cursos online impartidos en <strong>Altubiah</strong> son actividades <strong>privadas de carácter no sanitario</strong>, orientadas al descanso, la relajación, la educación en hábitos saludables y el crecimiento personal.</li>
+      <li>Ninguna sesión, artículo del blog ni formación online realiza diagnósticos médicos, prescribe medicamentos ni <strong>sustituye la consulta o tratamiento de un profesional sanitario</strong>.</li>
+      <li>Las acreditaciones vinculadas a escuelas colaboradoras o a <strong>APENB</strong> (Asociación Profesional Española de Naturopatía y Bioterapia) corresponden a formación privada y no constituyen un título universitario oficial ni habilitación sanitaria reglada.</li>
+    </ul>
+
+    <h2>3. Protección de datos (RGPD)</h2>
+    <p>Los datos facilitados al inscribirse en un curso o solicitar información se utilizan únicamente para gestionar la plaza, el envío del enlace y PIN de Zoom y la comunicación con el alumno. Puedes ejercer tus derechos de acceso, rectificación o supresión escribiendo a <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
+  </div>
+</section>
+{% endblock %}

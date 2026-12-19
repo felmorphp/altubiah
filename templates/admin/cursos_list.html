@@ -1,0 +1,39 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Cursos y Zoom · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);">Cursos online, Zoom y archivos</h1>
+    <p style="color:var(--text-muted);margin:0;">Crea tus cursos, añade el enlace + PIN de Zoom y sube los vídeos y PDFs después de cada reunión.</p>
+  </div>
+  <a href="{{ url_for('admin_curso_edit') }}" class="btn btn-gold">+ Nuevo curso</a>
+</div>
+
+<div class="grid-2">
+  {% for c in courses %}
+  <div class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:0.8rem;">
+      <div>
+        <span class="pill {% if c.status == 'published' %}pill-ok{% else %}pill-warn{% endif %}">
+          {{ 'Publicado' if c.status == 'published' else 'Borrador' }}
+        </span>
+        {% if c.apenb_badge %}<span class="pill pill-gold">APENB</span>{% endif %}
+        <h2 style="font-size:1.55rem;color:var(--bg-sage-deep);margin-top:0.4rem;">{{ c.title }}</h2>
+      </div>
+      <span class="price">{{ '%.0f'|format(c.price_eur) }} €</span>
+    </div>
+
+    <p style="font-size:0.88rem;color:var(--text-muted);margin:0.6rem 0;">
+      <strong>Zoom PIN:</strong> {{ c.zoom_pin or 'Sin definir' }} ·
+      <strong>Materiales:</strong> {{ counts[c.id].materials }} ·
+      <strong>Inscritos:</strong> {{ counts[c.id].enrollments }}
+    </p>
+
+    <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-top:0.9rem;">
+      <a href="{{ url_for('admin_curso_edit', course_id=c.id) }}" class="btn btn-primary btn-sm">Editar curso / Subir vídeos y PDFs</a>
+      <a href="{{ url_for('curso_detail', slug=c.slug) }}" target="_blank" class="btn btn-outline btn-sm">Ver ficha ↗</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+{% endblock %}

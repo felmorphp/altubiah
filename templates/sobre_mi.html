@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+{% block title %}Sobre mí · {{ site.founder_name }} · {{ site.brand_name }}{% endblock %}
+{% block description %}Currículum y trayectoria de {{ site.founder_name }}, Directora de Altubiah Escuela de Formación en Linares (Jaén). Maestra Reiki, Coach con PNL y más de 10 años en bienestar.{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-soft);">Currículum y trayectoria</span>
+    <h1>{{ site.founder_name }}</h1>
+    <p>Directora de <strong>Altubiah · Escuela de Formación</strong> (físico · emocional · energético espiritual) en C/ Río Guadalimar nº1, Linares (Jaén).</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split" style="align-items:flex-start;">
+    <div style="text-align:center;">
+      <div class="split-image" style="max-width:380px;margin:0 auto;">
+        <img src="{{ site.founder_photo or url_for('static', filename='images/manuela-portrait.png') }}" alt="Retrato de {{ site.founder_name }}" style="aspect-ratio:4/4.3;object-fit:cover;object-position:top;">
+      </div>
+      <div style="margin-top:1rem;">
+        <strong style="font-family:var(--font-serif);font-size:1.55rem;color:var(--bg-sage-deep);display:block;">{{ site.founder_name }}</strong>
+        <span style="font-size:0.86rem;color:var(--text-muted);">Maestra Reiki · Coach con PNL · Directora de Altubiah</span>
+      </div>
+      <div style="display:flex;justify-content:center;gap:0.6rem;flex-wrap:wrap;margin-top:1.1rem;">
+        {% if whatsapp_url %}
+          <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">WhatsApp {{ site.phone }}</a>
+        {% endif %}
+        {% if site.instagram_url %}
+          <a href="{{ site.instagram_url }}" target="_blank" rel="noopener" class="btn btn-outline btn-sm">Instagram</a>
+        {% endif %}
+      </div>
+      <div class="panel" style="margin-top:1.4rem;text-align:left;font-size:0.88rem;">
+        <p style="margin-bottom:0.4rem;"><strong>Escuela actual:</strong> {{ site.address }}</p>
+        <p style="margin-bottom:0.4rem;"><strong>WhatsApp:</strong> {{ site.phone }}</p>
+        <p style="margin-bottom:0;"><strong>Instagram:</strong> @manuelalopezparra</p>
+      </div>
+    </div>
+
+    <div>
+      <span class="eyebrow">Perfil profesional</span>
+      <h2 class="section-title" style="font-size:clamp(1.9rem,3.3vw,2.7rem);margin-bottom:0.9rem;">Más de una década formando y acompañando en Linares</h2>
+      <p style="color:var(--text-muted);font-size:1.02rem;">
+        Desde su centro y escuela en <strong>Linares (Jaén)</strong>, Manuela López Parra integra técnicas corporales, herramientas emocionales y prácticas energéticas bajo una visión cercana y respetuosa: <em>«no solo aprendes una técnica, aprendes a transformar vidas, incluyendo la tuya»</em>.
+      </p>
+
+      <div class="grid-2" style="margin-top:1.6rem;">
+        <div class="panel" style="background:var(--bg-cream);">
+          <span class="pill pill-gold">Catálogo 2026/27</span>
+          <h3 style="font-size:1.45rem;color:var(--bg-sage-deep);margin:0.5rem 0 0.6rem;">Cursos de formación</h3>
+          <ul style="padding-left:1.1rem;margin:0;font-size:0.89rem;color:var(--text-dark);">
+            <li>Masaje Deportivo (200 horas)</li>
+            <li>Quiromasaje</li>
+            <li>Técnica Cráneo-sacra</li>
+            <li>Anatomía Palpatoria</li>
+            <li>Masaje y Movilización de Cicatrices</li>
+            <li>Anatomía Emocional</li>
+            <li>Reflexología Podal</li>
+            <li>Reiki Nivel I, II, III y Maestría</li>
+            <li>Maderoterapia</li>
+            <li>Kinesiología (físico · emocional · visceral)</li>
+            <li>Biomagnetismo</li>
+            <li>Programación Neurolingüística (PNL)</li>
+            <li>Breathwork</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <span class="pill">Especialidades</span>
+          <h3 style="font-size:1.45rem;color:var(--bg-sage-deep);margin:0.5rem 0 0.6rem;">Talleres y monográficos</h3>
+          <strong style="font-size:0.84rem;color:var(--terracotta);">Talleres</strong>
+          <ul style="padding-left:1.1rem;margin:0.25rem 0 0.9rem;font-size:0.89rem;color:var(--text-dark);">
+            <li>Arquitectura Emocional</li>
+            <li>Geometría Sagrada</li>
+            <li>Breathsoma</li>
+            <li>Estructura Energética del Ser Humano</li>
+          </ul>
+          <strong style="font-size:0.84rem;color:var(--terracotta);">Monográficos</strong>
+          <ul style="padding-left:1.1rem;margin:0.25rem 0 0;font-size:0.89rem;color:var(--text-dark);">
+            <li>Masaje craneal, facial y ATM</li>
+            <li>Técnicas de inhibición muscular (Jones)</li>
+            <li>Masaje transverso profundo</li>
+            <li>Movilización de la fascia superficial</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1.5rem;">
+        <h3 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:0.8rem;">Recorrido histórico en Altubiah (2019&ndash;2026)</h3>
+        <div style="display:grid;gap:0.95rem;font-size:0.92rem;color:var(--text-muted);">
+          <div style="border-left:3px solid var(--gold);padding-left:0.9rem;">
+            <strong style="color:var(--bg-sage-deep);">2025 &ndash; 2026/27 · Escuela de Formación Altubiah</strong><br>
+            Consolidación en <em>C/ Río Guadalimar nº1 (Linares)</em> con el programa propio <strong>ALTUVITAL</strong> (11 clases en 3 meses), Masaje Deportivo (200 h), Reiki y expansión a formación online en directo por Zoom con certificaciones privadas (APENB).
+          </div>
+          <div style="border-left:3px solid var(--gold);padding-left:0.9rem;">
+            <strong style="color:var(--bg-sage-deep);">2020 &ndash; 2021 · Centro de Bienestar en Linares</strong><br>
+            Bonos y sesiones de masaje relajante, reflexología podal, drenaje linfático integral, Reiki holístico y programas de regalo en fechas señaladas (anterior etapa en <em>C/ Senda de la Moza, 30</em>).
+          </div>
+          <div style="border-left:3px solid var(--gold);padding-left:0.9rem;">
+            <strong style="color:var(--bg-sage-deep);">2019 · Movimiento consciente y actividades en grupo</strong><br>
+            Clases de <strong>Pilates para embarazadas</strong>, <strong>Hipopresivos y Cardiopilates G.A.P.</strong>, talleres de verano para niños (<em>Pilates y danzaterapia</em>), gimnasio cerebral, danza y colaboración con cosmética natural (<em>Amapola Biocosmetics</em>).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-cream">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:1.6rem;">Momentos reales en Altubiah</h2>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-masaje-real.png') }}" alt="Manuela López Parra realizando un masaje en Altubiah">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-estudio-altubiah.png') }}" alt="Interior de Altubiah con su mandala original">
+      </div>
+      <div class="gallery-item">
+        <img src="{{ url_for('static', filename='images/manuela-yoga-cabo.png') }}" alt="Práctica de movimiento consciente en la playa">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Inscripción abierta</span>
+        <h2 class="section-title">Cursos destacados</h2>
+      </div>
+      <a href="{{ url_for('cursos') }}" class="btn btn-outline">Ver todos los cursos</a>
+    </div>
+    <div class="grid-3">
+      {% for c in courses %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ c.cover_image or url_for('static', filename='images/course-online.png') }}" alt="{{ c.title }}">
+        </div>
+        <div class="card-body">
+          <span class="pill">{{ c.level }}</span>
+          <h3 class="card-title">{{ c.title }}</h3>
+          <p class="card-text">{{ c.subtitle }}</p>
+          <div class="card-footer">
+            <span class="price">{{ '%.0f'|format(c.price_eur) }} &euro;</span>
+            <a href="{{ url_for('curso_detail', slug=c.slug) }}" class="btn btn-primary btn-sm">Ver ficha</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

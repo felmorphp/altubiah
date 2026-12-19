@@ -1,0 +1,164 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Editar portada · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);">Mi portada y contacto</h1>
+    <p style="color:var(--text-muted);margin:0;">Cambia los textos principales, tus datos de Linares, tus fotos y los servicios que muestras en la web.</p>
+  </div>
+</div>
+
+<form method="post" enctype="multipart/form-data">
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:1rem;">Datos de Altubiah y contacto</h2>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Nombre del centro</label>
+        <input class="input" name="brand_name" value="{{ settings.brand_name }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Tu nombre</label>
+        <input class="input" name="founder_name" value="{{ settings.founder_name }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Ciudad</label>
+        <input class="input" name="city" value="{{ settings.city }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Dirección (como quieres que aparezca)</label>
+        <input class="input" name="address" value="{{ settings.address }}">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Teléfono / WhatsApp</label>
+        <input class="input" name="phone" value="{{ settings.phone }}" placeholder="Ej. 600 123 456">
+      </div>
+      <div class="form-group">
+        <label class="form-label">WhatsApp directo (si es distinto)</label>
+        <input class="input" name="whatsapp" value="{{ settings.whatsapp }}" placeholder="Ej. 600 123 456">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Correo electrónico</label>
+        <input class="input" name="email" value="{{ settings.email }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Enlace de Instagram</label>
+        <input class="input" name="instagram_url" value="{{ settings.instagram_url }}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Enlace de YouTube (opcional)</label>
+      <input class="input" name="youtube_url" value="{{ settings.youtube_url }}">
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:1rem;">Cabecera principal (Hero)</h2>
+    <div class="form-group">
+      <label class="form-label">Frase pequeña superior</label>
+      <input class="input" name="hero_badge" value="{{ settings.hero_badge }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Título grande</label>
+      <input class="input" name="hero_title" value="{{ settings.hero_title }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Subtítulo</label>
+      <textarea class="textarea" name="hero_subtitle">{{ settings.hero_subtitle }}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Subir logo de Altubiah (el de Instagram, PNG o JPG)</label>
+      <input class="input" type="file" name="brand_logo_file" accept="image/*">
+      {% if settings.brand_logo %}
+        <div style="display:flex;align-items:center;gap:0.8rem;margin-top:0.6rem;">
+          <img src="{{ settings.brand_logo }}" alt="Logo actual" class="brand-logo-img" style="width:52px;height:52px;">
+          <label style="font-size:0.84rem;color:var(--text-muted);display:flex;align-items:center;gap:0.35rem;cursor:pointer;">
+            <input type="checkbox" name="remove_logo" value="1"> Quitar logo actual y volver al símbolo ?
+          </label>
+        </div>
+      {% else %}
+        <div class="form-hint">En cuanto subas el logo aquí, se mostrará automáticamente en la cabecera, el pie de página y el panel.</div>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Foto retrato de Manuela (para la sección «Sobre mí»)</label>
+      <input class="input" type="file" name="founder_photo_file" accept="image/*">
+      {% if settings.founder_photo %}
+        <div class="form-hint">Foto actual: {{ settings.founder_photo }}</div>
+      {% endif %}
+    </div>
+    <div class="form-group">
+      <label class="form-label">Cambiar foto principal (opcional)</label>
+      <input class="input" type="file" name="hero_image_file" accept="image/*">
+      <div class="form-hint">Foto actual: {{ settings.hero_image }}</div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:1rem;">Historia y acreditación APENB</h2>
+    <div class="form-group">
+      <label class="form-label">Título «Sobre Altubiah»</label>
+      <input class="input" name="about_title" value="{{ settings.about_title }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Texto «Sobre Altubiah»</label>
+      <textarea class="textarea" name="about_text">{{ settings.about_text }}</textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Título sección APENB</label>
+      <input class="input" name="apenb_title" value="{{ settings.apenb_title }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Texto sección APENB (transparencia no sanitaria)</label>
+      <textarea class="textarea" name="apenb_text">{{ settings.apenb_text }}</textarea>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:1rem;">Servicios principales</h2>
+    {% for s in services %}
+      <div style="padding:1rem;border:1px solid var(--border-soft);border-radius:10px;margin-bottom:1rem;background:#faf7f0;">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Nombre del servicio {{ loop.index }}</label>
+            <input class="input" name="service_title" value="{{ s.title }}">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Etiqueta</label>
+            <input class="input" name="service_tag" value="{{ s.tag }}">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Descripción</label>
+          <textarea class="textarea" name="service_desc" style="min-height:76px;">{{ s.description }}</textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label class="form-label">Subir foto real de este servicio (opcional)</label>
+          <input class="input" type="file" name="service_image_file" accept="image/*">
+          <div class="form-hint">Foto actual: {{ s.image }}</div>
+        </div>
+        <input type="hidden" name="service_image" value="{{ s.image }}">
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.5rem;color:var(--bg-sage-deep);margin-bottom:1rem;">SEO (cómo aparece en Google)</h2>
+    <div class="form-group">
+      <label class="form-label">Título para Google</label>
+      <input class="input" name="seo_title" value="{{ settings.seo_title }}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Descripción para Google</label>
+      <textarea class="textarea" name="seo_description" style="min-height:76px;">{{ settings.seo_description }}</textarea>
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-gold">Guardar cambios de la portada</button>
+</form>
+{% endblock %}

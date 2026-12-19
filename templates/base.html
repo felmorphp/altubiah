@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ site.seo_title }}{% endblock %}</title>
+  <meta name="description" content="{% block description %}{{ site.seo_description }}{% endblock %}">
+  <link rel="icon" type="image/png" href="{{ site.brand_logo or url_for('static', filename='images/favicon.png') }}">
+  <link rel="apple-touch-icon" href="{{ site.brand_logo or url_for('static', filename='images/apple-touch-icon.png') }}">
+  <link rel="canonical" href="{{ request.base_url }}">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ site.seo_title }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ site.seo_description }}{% endblock %}">
+  <meta property="og:url" content="{{ request.base_url }}">
+  <meta property="og:site_name" content="{{ site.brand_name }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% if schema_ld %}
+  <script type="application/ld+json">{{ schema_ld | safe }}</script>
+  {% endif %}
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="{{ url_for('index') }}" class="brand">
+        {% if site.brand_logo %}
+          <img src="{{ site.brand_logo }}" alt="Logo {{ site.brand_name }}" class="brand-logo-img">
+        {% else %}
+          <span class="brand-mark" aria-hidden="true">&#10022;</span>
+        {% endif %}
+        <span>
+          {{ site.brand_name }}
+          <small>{{ site.city }}</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" data-nav-links>
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}active{% endif %}">Inicio</a>
+        <a href="{{ url_for('sobre_mi') }}" class="{% if request.endpoint == 'sobre_mi' %}active{% endif %}">Sobre mí</a>
+        <a href="{{ url_for('index') }}#servicios">Servicios</a>
+        <a href="{{ url_for('blog') }}" class="{% if request.endpoint in ['blog', 'blog_post'] %}active{% endif %}">Blog</a>
+        <a href="{{ url_for('cursos') }}" class="{% if request.endpoint in ['cursos', 'curso_detail'] %}active{% endif %}">Cursos Online</a>
+        <a href="{{ url_for('mi_aula') }}" class="{% if request.endpoint == 'mi_aula' %}active{% endif %}">Mi Aula</a>
+        <a href="{{ url_for('index') }}#contacto">Contacto</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="{{ url_for('admin_dashboard') if admin_logged_in else url_for('admin_login') }}" class="btn btn-outline btn-sm hide-mobile">
+          {{ 'Mi Panel' if admin_logged_in else 'Acceso Manuela' }}
+        </a>
+        <a href="{{ url_for('cursos') }}" class="btn btn-primary btn-sm hide-mobile">Ver cursos</a>
+        <button class="mobile-toggle" data-mobile-toggle aria-label="Abrir menú">?</button>
+      </div>
+    </div>
+  </header>
+
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="container flash-wrap">
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="color:#f8f4ec;margin-bottom:0.8rem;">
+            {% if site.brand_logo %}
+              <img src="{{ site.brand_logo }}" alt="Logo {{ site.brand_name }}" class="brand-logo-img">
+            {% else %}
+              <span class="brand-mark">&#10022;</span>
+            {% endif %}
+            <span>{{ site.brand_name }}</span>
+          </div>
+          <p style="max-width:300px;">
+            Centro de bienestar de {{ site.founder_name }} en {{ site.city }}.
+            Más de 10 años acompañando el equilibrio, la calma y el aprendizaje natural.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Explorar</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('index') }}">Inicio</a></li>
+            <li><a href="{{ url_for('index') }}#servicios">Masajes y talleres</a></li>
+            <li><a href="{{ url_for('blog') }}">Blog y apartados</a></li>
+            <li><a href="{{ url_for('cursos') }}">Cursos online (Zoom)</a></li>
+            <li><a href="{{ url_for('mi_aula') }}">Mi Aula de alumno</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Contacto</h4>
+          <ul class="footer-links">
+            <li>{{ site.address }}</li>
+            {% if site.phone %}<li>Tel.: {{ site.phone }}</li>{% endif %}
+            {% if site.email %}<li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>{% endif %}
+            {% if site.instagram_url %}<li><a href="{{ site.instagram_url }}" target="_blank" rel="noopener">Instagram</a></li>{% endif %}
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-title">Transparencia</h4>
+          <ul class="footer-links">
+            <li><a href="{{ url_for('legal') }}">Aviso legal y privacidad</a></li>
+            <li><a href="{{ url_for('legal') }}#naturopatia">Enfoque no sanitario</a></li>
+            <li><a href="{{ url_for('admin_login') }}">Panel de gestión</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© {{ current_year }} {{ site.brand_name }} · {{ site.founder_name }} · {{ site.city }}</span>
+        <span>Actividades privadas y formativas de bienestar (no sanitarias). No sustituyen diagnóstico ni tratamiento médico.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

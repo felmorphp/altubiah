@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Mi Aula · Área de Alumno · {{ site.brand_name }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow" style="color:var(--gold-soft);">Área de Alumno</span>
+    <h1>Mi Aula de Altubiah</h1>
+    <p>Accede con tu correo electrónico para ver tu enlace privado de Zoom, tu PIN, los vídeos grabados y los documentos PDF de tus cursos.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container-narrow">
+    {% if not student_email %}
+      <div class="panel" style="max-width:520px;margin:0 auto;">
+        <h2 style="font-size:1.8rem;color:var(--bg-sage-deep);margin-bottom:0.5rem;">Entrar a mis cursos</h2>
+        <p style="color:var(--text-muted);font-size:0.92rem;">Introduce el correo electrónico con el que te inscribiste.</p>
+        <form method="post">
+          <div class="form-group">
+            <label class="form-label" for="student_email">Tu correo electrónico</label>
+            <input class="input" id="student_email" name="student_email" type="email" required placeholder="alumno@altubiah.es">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Acceder a Mi Aula</button>
+        </form>
+        <div class="alert alert-info" style="margin-top:1.2rem;margin-bottom:0;font-size:0.84rem;">
+          <strong>Acceso de demostración:</strong> prueba con <code>alumno@altubiah.es</code> para ver cómo se muestra el enlace de Zoom, el PIN, el vídeo grabado y el documento descargable.
+        </div>
+      </div>
+    {% else %}
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.8rem;">
+        <div>
+          <span style="font-size:0.84rem;color:var(--text-muted);">Sesión iniciada como</span>
+          <div style="font-weight:600;color:var(--bg-sage-deep);">{{ student_email }}</div>
+        </div>
+        <a href="{{ url_for('mi_aula', salir=1) }}" class="btn btn-outline btn-sm">Cambiar correo</a>
+      </div>
+
+      {% if enrollments %}
+        {% for item in enrollments %}
+        <div class="panel" style="margin-bottom:1.8rem;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.8rem;margin-bottom:1rem;">
+            <div>
+              <h2 style="font-size:1.8rem;color:var(--bg-sage-deep);">{{ item.course_title }}</h2>
+              <p style="font-size:0.88rem;color:var(--text-muted);margin:0.2rem 0 0;">
+                {{ item.live_date }} · {{ item.duration_label }} · Importe: <strong>{{ '%.0f'|format(item.amount_eur) }} &euro;</strong>
+              </p>
+            </div>
+            {% if item.payment_status == 'confirmed' %}
+              <span class="pill pill-ok">&#10003; Pago confirmado · Acceso abierto</span>
+            {% else %}
+              <span class="pill pill-warn">Pendiente de confirmar pago</span>
+            {% endif %}
+          </div>
+
+          {% if item.payment_status == 'confirmed' %}
+            <div class="zoom-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+                <div>
+                  <span style="font-size:0.74rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--gold-soft);">Acceso en directo por Zoom</span>
+                  <h3 style="font-size:1.55rem;margin-top:0.2rem;color:#fff;">Tu sala privada está lista</h3>
+                  {% if item.zoom_meeting_id %}
+                    <p style="margin:0.3rem 0;font-size:0.88rem;color:rgba(248,244,236,0.82);">ID de reunión: <strong>{{ item.zoom_meeting_id }}</strong></p>
+                  {% endif %}
+                </div>
+                {% if item.zoom_url %}
+                  <a href="{{ item.zoom_url }}" target="_blank" rel="noopener" class="btn btn-gold">Entrar a Zoom</a>
+                {% endif %}
+              </div>
+
+              {% if item.zoom_pin %}
+              <div style="margin-top:1rem;display:flex;flex-wrap:wrap;align-items:center;gap:0.75rem;">
+                <span class="pin-row">PIN: <strong>{{ item.zoom_pin }}</strong></span>
+                <button type="button" class="btn btn-light btn-sm" data-copy="{{ item.zoom_pin }}">Copiar PIN</button>
+                {% if item.zoom_url %}
+                  <button type="button" class="btn btn-light btn-sm" data-copy="{{ item.zoom_url }}">Copiar enlace</button>
+                {% endif %}
+              </div>
+              {% endif %}
+            </div>
+
+            <div style="margin-top:1.5rem;padding:1.2rem;border-radius:var(--radius-md);border:1px solid var(--border-gold);background:linear-gradient(135deg,#faf5e8,#f2ead8);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+              <div>
+                <span class="pill pill-gold">Diploma final personalizado</span>
+                {% if item.completed_at %}
+                  <h3 style="font-size:1.4rem;color:var(--bg-sage-deep);margin-top:0.35rem;">¡Enhorabuena! Tu diploma está listo</h3>
+                  <p style="font-size:0.86rem;color:var(--text-muted);margin:0.15rem 0 0;">Finalizado el {{ item.completed_at[:10] }} &middot; Código: <strong>ALT-{{ item.completed_at[:4] }}-{{ '%04d'|format(item.id) }}</strong></p>
+                {% else %}
+                  <h3 style="font-size:1.4rem;color:var(--bg-sage-deep);margin-top:0.35rem;">Se generará al finalizar el curso</h3>
+                  <p style="font-size:0.86rem;color:var(--text-muted);margin:0.15rem 0 0;">Cuando Manuela confirme la finalización, podrás descargar aquí tu diploma PDF a tu nombre.</p>
+                {% endif %}
+              </div>
+              {% if item.completed_at %}
+                <a href="{{ url_for('descargar_diploma', enrollment_id=item.id) }}" class="btn btn-gold">Descargar mi Diploma PDF</a>
+              {% endif %}
+            </div>
+
+            <div style="margin-top:1.5rem;">
+              <h3 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.8rem;">Grabaciones y documentos del curso</h3>
+              {% if item.materials %}
+                <div style="display:grid;gap:1rem;">
+                  {% for m in item.materials %}
+                  <div style="border:1px solid var(--border-soft);border-radius:var(--radius-sm);padding:1rem;background:#faf7f0;">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.8rem;flex-wrap:wrap;">
+                      <div>
+                        <span class="pill {% if m.material_type == 'video' %}pill-gold{% endif %}">
+                          {{ 'Vídeo grabado' if m.material_type == 'video' else 'Documento' }}
+                        </span>
+                        <h4 style="font-size:1.25rem;margin-top:0.35rem;color:var(--bg-sage-deep);">{{ m.title }}</h4>
+                        {% if m.description %}
+                          <p style="font-size:0.86rem;color:var(--text-muted);margin:0.2rem 0 0;">{{ m.description }}</p>
+                        {% endif %}
+                      </div>
+                      {% if m.material_type == 'document' %}
+                        <a href="{{ m.url }}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">Descargar / Ver</a>
+                      {% endif %}
+                    </div>
+
+                    {% if m.material_type == 'video' %}
+                      <div style="margin-top:0.9rem;border-radius:10px;overflow:hidden;background:#111;">
+                        {% if m.url.endswith('.mp4') or m.url.endswith('.webm') or m.url.endswith('.mov') or m.url.endswith('.m4v') %}
+                          <video controls style="width:100%;max-height:420px;">
+                            <source src="{{ m.url }}">
+                            Tu navegador no soporta vídeo HTML5.
+                          </video>
+                        {% else %}
+                          <iframe src="{{ m.url }}" title="{{ m.title }}" style="width:100%;aspect-ratio:16/9;border:0;" allowfullscreen></iframe>
+                        {% endif %}
+                      </div>
+                    {% endif %}
+                  </div>
+                  {% endfor %}
+                </div>
+              {% else %}
+                <p style="color:var(--text-muted);font-size:0.92rem;">Todavía no se han subido grabaciones ni documentos para este curso. Aparecerán aquí en cuanto termine la reunión de Zoom.</p>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="alert alert-info" style="margin-bottom:0;">
+              <strong>Instrucciones para completar tu pago ({{ item.payment_method | upper }}):</strong><br>
+              {% if item.payment_method == 'bizum' %}
+                {% if site.bizum_phone %}
+                  Envía <strong>{{ '%.0f'|format(item.amount_eur) }} &euro;</strong> por Bizum al número <strong>{{ site.bizum_phone }}</strong>.
+                {% else %}
+                  <em>El teléfono de Bizum aún no está rellenado. Manuela lo completará desde su panel o puedes escribirla para confirmar.</em>
+                {% endif %}
+                <br>{{ site.bizum_note }}
+              {% elif item.payment_method == 'transferencia' %}
+                Banco: <strong>{{ site.bank_name }}</strong> · Titular: <strong>{{ site.bank_holder }}</strong><br>
+                {% if site.bank_iban %}
+                  IBAN: <strong>{{ site.bank_iban }}</strong> <button type="button" class="btn btn-outline btn-sm" data-copy="{{ site.bank_iban }}" style="margin-left:0.4rem;">Copiar IBAN</button>
+                {% else %}
+                  <em>IBAN pendiente de rellenar en el panel de administración.</em>
+                {% endif %}
+                <br>{{ site.transfer_note }}
+              {% else %}
+                El pago con tarjeta por <strong>TPV Virtual Caja Rural (Redsys)</strong> se activará en cuanto se configuren las claves del banco en el panel. Mientras tanto, puedes usar Bizum o transferencia.
+              {% endif %}
+            </div>
+          {% endif %}
+        </div>
+        {% endfor %}
+      {% else %}
+        <div class="panel" style="text-align:center;padding:2.8rem;">
+          <h3 style="font-size:1.7rem;color:var(--bg-sage-deep);">No encontramos inscripciones con ese correo</h3>
+          <p style="color:var(--text-muted);">Comprueba que esté bien escrito o explora nuestros cursos disponibles.</p>
+          <a href="{{ url_for('cursos') }}" class="btn btn-primary">Ver cursos online</a>
+        </div>
+      {% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

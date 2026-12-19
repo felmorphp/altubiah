@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} · {{ site.brand_name }}{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block og_title %}{{ post.title }}{% endblock %}
+{% block og_description %}{{ post.excerpt }}{% endblock %}
+
+{% block content %}
+<article class="section">
+  <div class="container-narrow">
+    <a href="{{ url_for('blog') }}" style="font-size:0.88rem;color:var(--text-muted);display:inline-block;margin-bottom:1.2rem;">← Volver al blog</a>
+    <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;margin-bottom:0.8rem;">
+      <span class="pill pill-gold">{{ post.category_name or 'Bienestar' }}</span>
+      <span style="font-size:0.85rem;color:var(--text-muted);">{{ post.created_at[:10] }} · {{ post.reading_minutes }} min de lectura</span>
+    </div>
+    <h1 style="font-size:clamp(2.1rem,4.4vw,3.3rem);color:var(--bg-sage-deep);margin-bottom:1rem;">{{ post.title }}</h1>
+    <p style="font-size:1.12rem;color:var(--text-muted);margin-bottom:1.8rem;">{{ post.excerpt }}</p>
+
+    {% if post.cover_image %}
+      <div style="border-radius:var(--radius-lg);overflow:hidden;margin-bottom:2.2rem;box-shadow:var(--shadow-soft);">
+        <img src="{{ post.cover_image }}" alt="{{ post.title }}" style="width:100%;aspect-ratio:16/9;object-fit:cover;">
+      </div>
+    {% endif %}
+
+    <div class="prose">
+      {{ post.content | safe }}
+    </div>
+
+    <div class="legal-box ok" style="margin-top:2.5rem;">
+      <strong>Nota de transparencia:</strong> El contenido de este artículo tiene carácter meramente informativo y de bienestar general. No constituye asesoramiento médico ni sustituye la atención de profesionales sanitarios.
+    </div>
+  </div>
+</article>
+
+{% if related %}
+<section class="section section-cream">
+  <div class="container">
+    <h2 class="section-title" style="margin-bottom:1.8rem;">También te puede interesar</h2>
+    <div class="grid-3">
+      {% for r in related %}
+      <article class="card">
+        <div class="card-media">
+          <img src="{{ r.cover_image or url_for('static', filename='images/massage-wellness.png') }}" alt="{{ r.title }}">
+        </div>
+        <div class="card-body">
+          <span class="pill">{{ r.category_name or 'Bienestar' }}</span>
+          <h3 class="card-title">{{ r.title }}</h3>
+          <div class="card-footer">
+            <span></span>
+            <a href="{{ url_for('blog_post', slug=r.slug) }}" class="btn btn-outline btn-sm">Leer</a>
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}

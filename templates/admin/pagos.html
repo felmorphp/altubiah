@@ -1,0 +1,100 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Pagos y Caja Rural · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);">Pagos y acceso al panel</h1>
+    <p style="color:var(--text-muted);margin:0;">Deja los campos vacíos hasta que quieras activarlos; cuando los rellenes, aparecerán automáticamente al inscribirse en cualquier curso.</p>
+  </div>
+</div>
+
+<form method="post">
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.6rem;">1. Bizum</h2>
+    <label style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.9rem;cursor:pointer;">
+      <input type="checkbox" name="bizum_enabled" {% if settings.bizum_enabled == '1' %}checked{% endif %}>
+      <span>Mostrar opción de pago por Bizum</span>
+    </label>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Teléfono de Bizum (vacío por ahora si lo rellenarás luego)</label>
+        <input class="input" name="bizum_phone" value="{{ settings.bizum_phone }}" placeholder="Ej. 600 123 456">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Instrucciones para el alumno</label>
+        <input class="input" name="bizum_note" value="{{ settings.bizum_note }}">
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.6rem;">2. Transferencia bancaria (Caja Rural)</h2>
+    <label style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.9rem;cursor:pointer;">
+      <input type="checkbox" name="transfer_enabled" {% if settings.transfer_enabled == '1' %}checked{% endif %}>
+      <span>Mostrar opción de transferencia bancaria</span>
+    </label>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Banco</label>
+        <input class="input" name="bank_name" value="{{ settings.bank_name }}">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Titular de la cuenta</label>
+        <input class="input" name="bank_holder" value="{{ settings.bank_holder }}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Número de cuenta / IBAN (opcional por ahora)</label>
+      <input class="input" name="bank_iban" value="{{ settings.bank_iban }}" placeholder="ES00 3000 0000 0000 0000 0000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Instrucciones de transferencia</label>
+      <input class="input" name="transfer_note" value="{{ settings.transfer_note }}">
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.4rem;">3. TPV Virtual Caja Rural (Redsys · Tarjeta y Bizum online)</h2>
+    <p style="font-size:0.86rem;color:var(--text-muted);margin-bottom:0.9rem;">
+      Cuando solicites el <strong>TPV Virtual con Bizum</strong> en tu oficina de Caja Rural, te darán estos tres datos. Solo tienes que pegarlos aquí.
+    </p>
+    <label style="display:flex;align-items:center;gap:0.55rem;margin-bottom:0.9rem;cursor:pointer;">
+      <input type="checkbox" name="redsys_enabled" {% if settings.redsys_enabled == '1' %}checked{% endif %}>
+      <span>Activar TPV Virtual Caja Rural / Redsys</span>
+    </label>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Código de comercio (FUC)</label>
+        <input class="input" name="redsys_fuc" value="{{ settings.redsys_fuc }}" placeholder="Ej. 999008881">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Terminal</label>
+        <input class="input" name="redsys_terminal" value="{{ settings.redsys_terminal }}" placeholder="001">
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Clave secreta SHA-256</label>
+        <input class="input" name="redsys_secret" type="password" value="{{ settings.redsys_secret }}" placeholder="Se obtiene en el panel de Redsys">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Entorno</label>
+        <select class="select" name="redsys_mode">
+          <option value="test" {% if settings.redsys_mode == 'test' %}selected{% endif %}>Pruebas (Sandbox)</option>
+          <option value="live" {% if settings.redsys_mode == 'live' %}selected{% endif %}>Real (Producción)</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel" style="margin-bottom:1.5rem;">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.6rem;">4. Cambiar contraseña del panel (opcional)</h2>
+    <div class="form-group" style="max-width:340px;">
+      <label class="form-label">Nueva contraseña</label>
+      <input class="input" name="new_admin_password" type="password" placeholder="Déjalo vacío para mantener la actual">
+    </div>
+  </div>
+
+  <button type="submit" class="btn btn-gold">Guardar configuración de pagos</button>
+</form>
+{% endblock %}

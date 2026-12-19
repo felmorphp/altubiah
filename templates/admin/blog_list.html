@@ -1,0 +1,72 @@
+{% extends "admin/base_admin.html" %}
+{% block title %}Blog y apartados · Panel {{ site.brand_name }}{% endblock %}
+{% block content %}
+<div class="admin-topbar">
+  <div>
+    <h1 style="font-size:2.2rem;color:var(--bg-sage-deep);">Blog y apartados</h1>
+    <p style="color:var(--text-muted);margin:0;">Escribe artículos fácilmente y organiza tu contenido en los apartados que quieras.</p>
+  </div>
+  <a href="{{ url_for('admin_blog_edit') }}" class="btn btn-gold">+ Nueva entrada</a>
+</div>
+
+<div class="grid-2" style="grid-template-columns:1.6fr 0.85fr;align-items:start;">
+  <div class="panel">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.9rem;">Tus entradas</h2>
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr><th>Título</th><th>Apartado</th><th>Estado</th><th>Acciones</th></tr>
+        </thead>
+        <tbody>
+          {% for p in posts %}
+          <tr>
+            <td>
+              <strong>{{ p.title }}</strong>
+              <div style="font-size:0.78rem;color:var(--text-muted);">{{ p.created_at[:10] }}</div>
+            </td>
+            <td>{{ p.category_name or 'Sin apartado' }}</td>
+            <td>
+              {% if p.status == 'published' %}
+                <span class="pill pill-ok">Publicado</span>
+              {% else %}
+                <span class="pill pill-warn">Borrador</span>
+              {% endif %}
+            </td>
+            <td>
+              <div style="display:flex;gap:0.4rem;flex-wrap:wrap;">
+                <a href="{{ url_for('admin_blog_edit', post_id=p.id) }}" class="btn btn-outline btn-sm">Editar</a>
+                <form method="post" action="{{ url_for('admin_blog_delete', post_id=p.id) }}" onsubmit="return confirm('¿Seguro que quieres borrar este artículo?');">
+                  <button type="submit" class="btn btn-outline btn-sm" style="color:#8b2615;">Borrar</button>
+                </form>
+              </div>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2 style="font-size:1.45rem;color:var(--bg-sage-deep);margin-bottom:0.6rem;">Apartados (categorías)</h2>
+    <p style="font-size:0.86rem;color:var(--text-muted);">Crea nuevos apartados para organizar el blog (por ejemplo: <em>Meditación</em>, <em>Aceites esenciales</em> o <em>Retiros</em>).</p>
+    <ul style="padding-left:1.1rem;font-size:0.9rem;margin-bottom:1.2rem;">
+      {% for c in categories %}
+        <li><strong>{{ c.name }}</strong> ({{ c.post_count }} entradas)</li>
+      {% endfor %}
+    </ul>
+
+    <form method="post" action="{{ url_for('admin_category_create') }}">
+      <div class="form-group">
+        <label class="form-label" for="cat_name">Nuevo apartado</label>
+        <input class="input" id="cat_name" name="name" required placeholder="Ej. Rituales de luna">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="cat_desc">Descripción breve (opcional)</label>
+        <input class="input" id="cat_desc" name="description" placeholder="De qué trata este apartado">
+      </div>
+      <button type="submit" class="btn btn-primary btn-sm" style="width:100%;">+ Crear apartado</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

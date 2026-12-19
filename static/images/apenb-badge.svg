@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220" role="img" aria-label="Sello informativo APENB">
+  <defs>
+    <linearGradient id="apenbSage" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e2d27"/>
+      <stop offset="100%" stop-color="#2c4138"/>
+    </linearGradient>
+    <linearGradient id="apenbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e5c687"/>
+      <stop offset="100%" stop-color="#b88d42"/>
+    </linearGradient>
+  </defs>
+  <circle cx="110" cy="110" r="104" fill="url(#apenbSage)" stroke="url(#apenbGold)" stroke-width="5"/>
+  <circle cx="110" cy="110" r="92" fill="none" stroke="#e5c687" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.8"/>
+  <!-- Minimalist leaf emblem -->
+  <path d="M110 42 C122 52 126 68 110 82 C94 68 98 52 110 42 Z" fill="none" stroke="url(#apenbGold)" stroke-width="2.4"/>
+  <line x1="110" y1="49" x2="110" y2="82" stroke="url(#apenbGold)" stroke-width="1.8"/>
+  <text x="110" y="122" text-anchor="middle" fill="#f8f4ec" font-family="Georgia, serif" font-size="38" font-weight="bold" letter-spacing="3">APENB</text>
+  <line x1="56" y1="134" x2="164" y2="134" stroke="url(#apenbGold)" stroke-width="1.4"/>
+  <text x="110" y="152" text-anchor="middle" fill="#e9d9b8" font-family="sans-serif" font-size="8.6" font-weight="600" letter-spacing="1.2">ASOC. PROF. ESPAÑOLA</text>
+  <text x="110" y="165" text-anchor="middle" fill="#e9d9b8" font-family="sans-serif" font-size="8.2" letter-spacing="1">NATUROPATÍA Y BIOTERAPIA</text>
+</svg>
